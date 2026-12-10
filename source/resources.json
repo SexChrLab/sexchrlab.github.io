@@ -1,0 +1,56 @@
+{
+  "Datasets": [
+    {
+      "title": "NIGMS Sex Differences Placentas",
+      "description": "Placental gene expression data from early and term pregnancies. dbGaP phs002240.v1.p1 · Controlled access.",
+      "download": "https://dbgap.ncbi.nlm.nih.gov/study/phs002240.v1.p1/#study",
+      "publication": "https://doi.org/10.1186/s13293-022-00470-y"
+    },
+    {
+      "title": "Sex Differences in Placentas from Normotensive and Hypertensive Pregnancies",
+      "description": "Placental RNA sequencing, exome sequencing, and DNA methylation data. dbGaP phs003693.v1.p1 · Controlled access.",
+      "download": "https://dbgap.ncbi.nlm.nih.gov/study/phs003693.v1.p1/#study",
+      "publication": "https://doi.org/10.64898/2026.11.25.769234"
+    },
+    {
+      "title": "Arizona Squamate Genome Research Project",
+      "description": "Genome sequencing records for multiple squamate species. NCBI BioProject PRJNA1090417.",
+      "download": "https://www.ncbi.nlm.nih.gov/bioproject/1090417",
+      "publication": "https://pubmed.ncbi.nlm.nih.gov/?term=PRJNA1090417",
+      "publication_search": true
+    },
+    {
+      "title": "Gila Monster De Novo Genome Assembly",
+      "description": "A de novo genome assembly for Heloderma suspectum. NCBI BioProject PRJNA1064225.",
+      "download": "https://www.ncbi.nlm.nih.gov/bioproject/1064225",
+      "publication": "https://doi.org/10.1093/gbe/evae018"
+    },
+    {
+      "title": "Gila Monster Raw Sequencing Reads",
+      "description": "Raw sequencing reads for Heloderma suspectum. NCBI BioProject PRJNA420754.",
+      "download": "https://www.ncbi.nlm.nih.gov/bioproject/420754",
+      "publication": "https://doi.org/10.1093/gbe/evae018"
+    },
+    {
+      "title": "Gila Monster Genome and Transcriptome Project",
+      "description": "A separate Gila monster assembly project. NCBI BioProject PRJNA376377 lists the project record but currently links no public data.",
+      "download": "https://www.ncbi.nlm.nih.gov/bioproject/376377",
+      "publication": "https://pubmed.ncbi.nlm.nih.gov/?term=PRJNA376377",
+      "publication_search": true
+    }
+  ],
+  "Software": [
+    {
+      "title": "XYalign",
+      "description": "Tools for inferring sex chromosome complement and correcting read-mapping artifacts.",
+      "download": "https://github.com/SexChrLab/XYalign/releases",
+      "publication": "https://doi.org/10.1093/gigascience/giz074"
+    },
+    {
+      "title": "SexInference",
+      "description": "Scripts for inferring sex chromosome complement from DNA or RNA sequencing data.",
+      "download": "https://github.com/SexChrLab/SexInference",
+      "publication": "https://doi.org/10.3390/ijms27104439"
+    }
+  ]
+}
