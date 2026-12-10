@@ -1,1 +1,1 @@
-# sexchrlab.github.io
+# Lab Website for the Sex Chromosome Lab
