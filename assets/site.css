@@ -224,7 +224,7 @@ nav a[aria-current] { color: var(--accent); text-decoration-thickness: .14em; }
 
 .hero-logo img {
   display: block;
-  width: min(100%, 18rem);
+  width: min(100%, 9rem);
   height: auto;
 }
   
