@@ -1,12 +1,23 @@
 :root {
   color-scheme: light;
-  --paper: #f8f6f0;
-  --ink: #182b27;
-  --muted: #4f6159;
-  --accent: #175b4d;
-  --line: #bdcbc1;
-  --green: #dce9de;
+  --paper: #faf7ff;   /* Page background */
+  --ink: #29163b;     /* Main text */
+  --muted: #63536f;   /* Secondary text */
+  --accent: #542484;  /* Links and focus outlines */
+  --line: #d4c3e5;    /* Dividers and borders */
+  --green: #e9dcf7;   /* Existing variable for shaded backgrounds */
 }
+
+#green color palette
+#:root {
+#  color-scheme: light;
+#  --paper: #f8f6f0;
+#  --ink: #182b27;
+#  --muted: #4f6159;
+#  --accent: #175b4d;
+#  --line: #bdcbc1;
+#  --green: #dce9de;
+#}
 
 * { box-sizing: border-box; }
 body {
@@ -81,20 +92,36 @@ h1 {
   background: var(--green);
   border-radius: .65rem;
 }
+#green
+# .track { display: grid; align-content: start; gap: .55rem; padding-block: .2rem; }
+# .track span {
+#  display: block;
+#  height: .9rem;
+#  width: var(--length, 100%);
+#  border-radius: 1rem;
+#  background: var(--tone, #276453);
+#}
+  
+#.track span:nth-child(2n) { --tone: #7fa68f; }
+#.track span:nth-child(3n) { --tone: #b17252; }
+#.track span:nth-child(4n) { --length: 68%; }
+#.track:last-child { padding-top: 1.65rem; }
+#.track:last-child span:nth-child(3n) { --length: 60%; }
 .track { display: grid; align-content: start; gap: .55rem; padding-block: .2rem; }
 .track span {
   display: block;
   height: .9rem;
   width: var(--length, 100%);
   border-radius: 1rem;
-  background: var(--tone, #276453);
+  background: var(--tone, #542484);
 }
-.track span:nth-child(2n) { --tone: #7fa68f; }
-.track span:nth-child(3n) { --tone: #b17252; }
+.track span:nth-child(2n) { --tone: #9b73c3; }
+.track span:nth-child(3n) { --tone: #7343a0; }
 .track span:nth-child(4n) { --length: 68%; }
 .track:last-child { padding-top: 1.65rem; }
 .track:last-child span:nth-child(3n) { --length: 60%; }
-
+  
+  
 .sections {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -151,7 +178,8 @@ nav a[aria-current] { color: var(--accent); text-decoration-thickness: .14em; }
   border: 1px solid var(--line);
   border-radius: .65rem;
 }
-.member-card:hover { background: #eef2e9; }
+#.member-card:hover { background: #eef2e9; }
+.member-card:hover { background: #f1e8fa; }
 .member-card p, .entry-meta, .entry-byline { color: var(--muted); }
 .member-card .initials, .profile-photo {
   width: 4.5rem;
