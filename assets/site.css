@@ -216,3 +216,15 @@ nav a[aria-current] { color: var(--accent); text-decoration-thickness: .14em; }
 }
 
 .default-profile-photo { object-fit: contain; padding: .35rem; background: white; }
+
+.hero-logo {
+  display: grid;
+  place-items: center;
+}
+
+.hero-logo img {
+  display: block;
+  width: min(100%, 18rem);
+  height: auto;
+}
+  
