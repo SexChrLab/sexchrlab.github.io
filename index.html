@@ -177,20 +177,67 @@
         </ul>
       </section>
 
-      <section class="section" aria-labelledby="news-heading">
-        <h2 class="home-heading" id="news-heading">News</h2>
-        <ul class="entries">
-          <li>
-            <h3>Parent-of-origin classification with Pooch</h3>
-            <p><time datetime="2026-11-26">November 26, 2026</time></p>
-          </li>
-          <li>
-            <h3>A possible neo-sex chromosome in boobies</h3>
-            <p><time datetime="2026-07">July 2026</time></p>
-          </li>
-        </ul>
-        <p class="section-link"><a href="./news/">See all news</a></p>
-      </section>
+    <section class="section" aria-labelledby="news-heading">
+  <h2 class="home-heading" id="news-heading">News</h2>
+  <ul class="entries" id="recent-news"></ul>
+  <p class="section-link"><a href="./news/">See all news</a></p>
+</section>
+
+<script>
+  async function loadRecentNews() {
+    const list = document.getElementById("recent-news");
+    const response = await fetch("./news/", { cache: "no-cache" });
+    if (!response.ok) return;
+
+    const archive = new DOMParser().parseFromString(
+      await response.text(), "text/html"
+    );
+    const posts = Array.from(
+      archive.querySelectorAll(".archive-list > li > article")
+    ).slice(0, 3);
+
+    for (const post of posts) {
+      const title = post.querySelector("h2");
+      if (!title) continue;
+
+      const item = document.createElement("li");
+      const heading = document.createElement("h3");
+      heading.textContent = title.textContent;
+      item.append(heading);
+
+      const date = post.querySelector(".entry-meta");
+      if (date) item.append(date.cloneNode(true));
+
+      const summary = date?.nextElementSibling;
+      if (summary?.matches("p") && !summary.querySelector("a")) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = summary.textContent;
+        item.append(paragraph);
+      }
+
+      const originalLink = post.querySelector("p a[href]");
+      if (originalLink) {
+        const url = new URL(originalLink.getAttribute("href"), response.url);
+        if (["https:", "http:"].includes(url.protocol)) {
+          const paragraph = document.createElement("p");
+          const link = document.createElement("a");
+          link.href = url.href;
+          link.textContent = originalLink.textContent;
+          paragraph.append(link);
+          item.append(paragraph);
+        }
+      }
+
+      list.append(item);
+    }
+  }
+
+  loadRecentNews().catch(() => {
+    // The "See all news" link remains available if loading fails.
+  });
+</script>
+
+      
 
       <section class="section" aria-labelledby="publications-heading">
         <h2 class="home-heading" id="publications-heading">Publications</h2>
