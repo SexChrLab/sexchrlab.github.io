@@ -228,3 +228,69 @@ nav a[aria-current] { color: var(--accent); text-decoration-thickness: .14em; }
   height: auto;
 }
   
+
+/* Shared white and purple palette */
+:root {
+  --paper: #fff;
+  --ink: #29163b;
+  --muted: #63536f;
+  --accent: #542484;
+  --line: #d4c3e5;
+  --green: #e9dcf7; /* Existing variable for shaded backgrounds */
+  --home-heading-size: clamp(1.5rem, 3.75vw, 3.1rem);
+}
+
+body {
+  background: var(--paper);
+}
+
+/* Page titles and the Datasets and Software subheadings */
+.page > h1,
+.page .archive-group > h2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(85%) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.5rem, 2vw, 1.25rem);
+  color: var(--ink);
+  font: 400 var(--home-heading-size)/1.15 Georgia, serif;
+  letter-spacing: normal;
+  text-align: center;
+}
+
+.page > h1 {
+  margin: 0 0 1.65rem;
+}
+
+.page .archive-group > h2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.page > h1::before,
+.page > h1::after,
+.page .archive-group > h2::before,
+.page .archive-group > h2::after {
+  content: "";
+  height: 1px;
+  background: var(--line);
+}
+
+/* People directory cards */
+.page .member-card {
+  align-items: center;
+  background: var(--paper);
+  text-align: center;
+}
+
+.page .member-card:hover,
+.page .member-card:focus-visible {
+  background: #f1e8fa;
+}
+
+/* Keep the Publications intro centered and archive entries readable */
+.page .page-intro {
+  text-align: center;
+}
+
+.page .archive-list > li {
+  border-color: var(--line);
+}
