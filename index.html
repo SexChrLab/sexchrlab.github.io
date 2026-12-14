@@ -194,24 +194,67 @@
 
       <section class="section" aria-labelledby="publications-heading">
         <h2 class="home-heading" id="publications-heading">Publications</h2>
-        <ul class="entries">
-          <li>
-            <h3>Parent-of-origin classification for diploid genomes using Pooch</h3>
-            <p><time datetime="2026-11-26">November 26, 2026</time></p>
-          </li>
-          <li>
-            <h3>Widespread introgression and a potential role for a neo-sex chromosome in booby diversification and speciation</h3>
-            <p><time datetime="2026-07">July 2026</time></p>
-          </li>
-        </ul>
-        <p class="section-link"><a href="./publications/">See all publications</a></p>
-      </section>
+you update publications/index.html, the homepage will pick up the new list automatically.
 
-      <section class="section" aria-labelledby="data-and-software-heading">
-        <h2 class="home-heading" id="data-and-software-heading">Data and Software</h2>
-        <p class="section-link">6 dataset records and 2 software projects.</p>
-        <p class="section-link"><a href="./data-and-software/">Browse data and software</a></p>
-      </section>
+I checked the structure of the 132-entry Publications file. I couldn’t read your current homepage from GitHub, so this is a drop-in replacement that leaves your other homepage edits intact.
+<section class="section" aria-labelledby="publications-heading">
+  <h2 class="home-heading" id="publications-heading">Publications</h2>
+  <ul class="entries" id="recent-publications"></ul>
+  <p class="section-link">
+    <a href="./publications/">See all publications</a>
+  </p>
+</section>
+
+<script>
+  async function loadRecentPublications() {
+    const list = document.getElementById("recent-publications");
+    const response = await fetch("./publications/", { cache: "no-cache" });
+    if (!response.ok) return;
+
+    const archive = new DOMParser().parseFromString(
+      await response.text(), "text/html"
+    );
+    const articles = Array.from(
+      archive.querySelectorAll(".archive-list > li > article")
+    ).slice(0, 5);
+
+    for (const article of articles) {
+      const title = article.querySelector("h2");
+      if (!title) continue;
+
+      const item = document.createElement("li");
+      const heading = document.createElement("h3");
+      heading.textContent = title.textContent;
+      item.append(heading);
+
+      const metadata = article.querySelector(".entry-meta");
+      if (metadata) item.append(metadata.cloneNode(true));
+
+      const links = document.createElement("ul");
+      links.className = "entry-actions";
+
+      for (const original of article.querySelectorAll(".entry-actions a[href]")) {
+        const url = new URL(original.getAttribute("href"), response.url);
+        if (!["https:", "http:"].includes(url.protocol)) continue;
+
+        const link = document.createElement("a");
+        link.href = url.href;
+        link.textContent = original.textContent;
+
+        const linkItem = document.createElement("li");
+        linkItem.append(link);
+        links.append(linkItem);
+      }
+
+      if (links.children.length) item.append(links);
+      list.append(item);
+    }
+  }
+
+  loadRecentPublications().catch(() => {
+    // The "See all publications" link still works if the list fails to load.
+  });
+</script>
     </div>
   </main>
 
